@@ -84,12 +84,6 @@ flutter devices
 flutter run
 ```
 
-Untuk menjalankan versi web di Chrome:
-
-```bash
-flutter run -d chrome
-```
-
 Untuk Android, sambungkan perangkat dengan USB debugging aktif atau nyalakan emulator dari Android Studio. Flutter akan membuat konfigurasi lokal seperti `android/local.properties` saat proyek dijalankan; file tersebut tidak perlu disalin dari komputer lain.
 
 ## Akun demo
