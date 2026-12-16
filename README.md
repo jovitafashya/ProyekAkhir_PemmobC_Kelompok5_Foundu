@@ -1,66 +1,103 @@
 # FoundU — Lost & Found UNSOED
 
-Aplikasi Flutter untuk melaporkan, mencari, dan mengelola barang temuan di lingkungan Universitas Jenderal Soedirman.
+FoundU adalah aplikasi **Lost & Found** untuk membantu civitas Universitas Jenderal Soedirman melaporkan, mencari, dan mengelola barang temuan di lingkungan kampus.
 
 ## Fitur
 
-- Login mahasiswa dengan validasi email `@mhs.unsoed.ac.id` dan akses dashboard admin untuk demo.
-- Pencarian barang, filter kategori dan status, detail barang, tanggal/waktu, lokasi, titik pengambilan, dan pelapor.
-- Pelaporan barang dengan validasi form, pilih foto dari galeri/file, klaim barang, serta laporan moderasi.
-- Profil mahasiswa dan pengelolaan kategori/titik pengambilan, statistik, status, serta data barang oleh admin.
-- CRUD lokal menggunakan Hive; laporan awal contoh dimuat otomatis untuk kebutuhan presentasi.
+### Mahasiswa
 
-## Struktur MVC
+- Melihat daftar barang temuan tanpa harus masuk terlebih dahulu.
+- Mencari barang serta menyaring daftar berdasarkan kategori dan status.
+- Melihat detail barang, foto, lokasi ditemukan, titik pengambilan, dan email pelapor.
+- Membuat laporan barang temuan dengan foto opsional.
+- Menghubungi pelapor melalui email kampus.
+- Mengajukan klaim barang. Klaim hanya dapat dilakukan oleh akun yang melaporkan barang tersebut.
+- Mengirim keluhan atas informasi barang untuk ditinjau admin.
+- Mengelola informasi profil.
+
+### Admin
+
+- Melihat ringkasan jumlah barang, barang tersedia, barang terklaim, dan laporan aktif.
+- Melihat seluruh barang serta mengubah status atau menghapus data.
+- Mengelola kategori dan titik pengambilan.
+- Meninjau keluhan pengguna melalui halaman moderasi.
+
+## Teknologi
+
+- Flutter dan Dart untuk aplikasi lintas platform.
+- GetX untuk navigasi, dependency injection, dan state reaktif.
+- Hive untuk penyimpanan data lokal.
+- `image_picker` untuk memilih foto barang.
+- `url_launcher` untuk membuka tautan email kampus.
+
+## Struktur proyek
 
 ```text
 lib/
 ├── main.dart
 └── app/
-    ├── bindings/       # Dependency GetX
-    ├── controllers/    # State reaktif dan aturan aplikasi
-    ├── models/         # Model data barang
-    ├── routes/         # Nama route dan GetPage
-    ├── services/       # Penyimpanan Hive
-    ├── theme/          # Warna dan komponen tema
-    └── views/
-        ├── admin_view.dart          # Navigasi panel admin
-        ├── admin/                    # Dashboard, katalog, moderasi, barang
-        ├── home_view.dart            # Pencarian barang mahasiswa
-        ├── report_view.dart          # Form laporan temuan
-        ├── register_view.dart        # Form pendaftaran
-        └── widgets/                  # Komponen UI dan pemilih foto
+    ├── bindings/       # Inisialisasi dependency aplikasi
+    ├── controllers/    # State dan logika aplikasi
+    ├── models/         # Model barang dan titik pengambilan
+    ├── routes/         # Daftar route dan pemetaan halaman
+    ├── services/       # Penyimpanan Hive dan autentikasi demo
+    ├── theme/          # Tema dan warna aplikasi
+    └── views/          # Halaman mahasiswa, admin, dan widget bersama
 ```
 
-## CRUD
+## Persyaratan
 
-- Kategori dan titik pengambilan: tambah, lihat, edit, hapus.
-- Barang: laporan mahasiswa menambah data; mahasiswa dan admin melihat data; admin mengubah status atau menghapus barang.
-- Foto barang ikut disimpan di Hive dan ditampilkan pada kartu serta halaman detail.
-- Data barang, foto, kategori, titik, profil, dan moderasi disimpan lokal di perangkat dengan Hive.
+- Flutter SDK yang menyertakan Dart SDK sesuai batas versi di `pubspec.yaml` (`^3.13.5`).
+- Android Studio dan Android SDK jika ingin menjalankan aplikasi di Android.
+- Google Chrome jika ingin menjalankan aplikasi versi web.
 
-Untuk mempelajari cuplikan MVC, GetX, CRUD, dan alur foto sebelum presentasi, lihat [Panduan Presentasi](PANDUAN_PRESENTASI.md).
-
-## Menjalankan di laptop
-
-Siapkan [Flutter SDK](https://docs.flutter.dev/get-started/install) yang sesuai dengan sistem operasi dan Android Studio (untuk Android). Pastikan perintah `flutter` tersedia di terminal dan jalankan `flutter doctor` untuk memeriksa instalasi.
-
-Clone repository, masuk ke folder proyek, lalu unduh dependensi:
+Periksa instalasi Flutter dengan:
 
 ```bash
-git clone https://github.com/jovitafashya/FoundU_Pemmob.git
-cd FoundU_Pemmob
+flutter --version
+flutter doctor
+```
+
+## Menjalankan aplikasi
+
+Clone repository dan pasang dependency:
+
+```bash
+git clone https://github.com/jovitafashya/ProyekAkhir_PemmobC_Kelompok5_Foundu.git
+cd ProyekAkhir_PemmobC_Kelompok5_Foundu
 flutter pub get
 ```
 
-Jalankan aplikasi pada perangkat atau emulator yang terdeteksi:
+Jalankan di perangkat atau emulator yang terdeteksi:
 
 ```bash
 flutter devices
 flutter run
 ```
 
-Untuk menjalankan versi web, aktifkan Chrome lalu pilih Chrome sebagai device atau gunakan `flutter run -d chrome`. Android memerlukan Android SDK dan emulator/perangkat dengan USB debugging. File `android/local.properties` dibuat oleh Flutter secara lokal dan tidak perlu disalin dari komputer lain.
+Untuk menjalankan versi web di Chrome:
 
-Masuk sebagai mahasiswa dengan alamat berakhiran `@mhs.unsoed.ac.id` dan password minimal enam karakter. Untuk dashboard admin demo, gunakan email `admin@foundu.ac.id` dan password `admin123`; email admin tidak memerlukan akhiran email mahasiswa. Data disimpan di perangkat menggunakan Hive.
+```bash
+flutter run -d chrome
+```
 
-> Catatan presentasi: kredensial admin pada versi demo ditetapkan di aplikasi dan bukan autentikasi aman untuk produksi. Untuk pemakaian nyata, gunakan autentikasi backend (misalnya Supabase Auth) serta atur kebijakan aksesnya.
+Untuk Android, sambungkan perangkat dengan USB debugging aktif atau nyalakan emulator dari Android Studio. Flutter akan membuat konfigurasi lokal seperti `android/local.properties` saat proyek dijalankan; file tersebut tidak perlu disalin dari komputer lain.
+
+## Akun demo
+
+### Admin
+
+```text
+Email: admin@foundu.ac.id
+Password: admin123
+```
+
+### Mahasiswa
+
+Gunakan alamat email dengan akhiran `@mhs.unsoed.ac.id` dan password minimal enam karakter. Pada mode demo, akun mahasiswa tidak diverifikasi oleh server; email dan password hanya melewati validasi aplikasi.
+
+## Penyimpanan dan batasan demo
+
+Data aplikasi disimpan secara lokal pada perangkat menggunakan Hive. Data yang dibuat di satu laptop atau ponsel **tidak otomatis tersinkron ke perangkat lain**. Data contoh barang Pin dimuat saat aplikasi pertama kali dijalankan untuk membantu demonstrasi.
+
+Autentikasi admin pada versi ini menggunakan kredensial demo di aplikasi. Gunakan autentikasi backend dan aturan akses yang sesuai sebelum aplikasi dipakai untuk layanan nyata.
