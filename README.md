@@ -2,6 +2,15 @@
 
 FoundU adalah aplikasi **Lost & Found** untuk membantu civitas Universitas Jenderal Soedirman melaporkan, mencari, dan mengelola barang temuan di lingkungan kampus.
 
+## Anggota Kelompok
+
+| Nama | NIM |
+| --- | --- |
+| Atika Cinta Khaerunnisa | H1D024109 |
+| Jovita Fashya Islami | H1D024125 |
+| Aisyah Nur Sabrina | H1D024128 |
+| Nayla Octavia Ramadhani | H1D024115 |
+
 ## Fitur
 
 ### Mahasiswa
