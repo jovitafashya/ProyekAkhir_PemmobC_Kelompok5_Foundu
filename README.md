@@ -11,6 +11,10 @@ FoundU adalah aplikasi **Lost & Found** untuk membantu civitas Universitas Jende
 | Aisyah Nur Sabrina | H1D024128 |
 | Nayla Octavia Ramadhani | H1D024115 |
 
+## Poster A3
+
+![Poster FoundU ukuran A3](poster/FoundU_Poster_A3.png)
+
 ## Fitur
 
 ### Mahasiswa
