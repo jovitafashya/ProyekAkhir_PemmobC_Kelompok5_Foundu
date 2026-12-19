@@ -223,7 +223,7 @@ void main() {
 
     await tester.enterText(
       find.byType(TextFormField).at(0),
-      'foundu@admin.ac.id',
+      'admin@foundu.ac.id',
     );
     await tester.enterText(find.byType(TextFormField).at(1), 'admin123');
     await tester.tap(find.text('Masuk'));
